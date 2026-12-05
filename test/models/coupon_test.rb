@@ -35,4 +35,27 @@ class CouponTest < ActiveSupport::TestCase
 
     assert_not coupon.redeemable?
   end
+
+  test "expired coupon is not redeemable" do
+    coupon = Coupon.create!(
+      code: "EXPIRED",
+      discount_percent: 10,
+      active: true,
+      expires_at: 1.minute.ago
+    )
+
+    assert coupon.expired?
+    assert_not coupon.redeemable?
+  end
+
+  test "coupon expiring in the future is redeemable" do
+    coupon = Coupon.create!(
+      code: "FUTURE",
+      discount_percent: 10,
+      active: true,
+      expires_at: 1.day.from_now
+    )
+
+    assert coupon.redeemable?
+  end
 end
