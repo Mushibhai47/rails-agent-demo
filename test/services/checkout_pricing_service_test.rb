@@ -26,6 +26,14 @@ class CheckoutPricingServiceTest < ActiveSupport::TestCase
     assert_equal "WELCOME10", result.coupon_code
   end
 
+  test "raises InvalidCouponError for expired coupon" do
+    Coupon.create!(code: "OLD10", discount_percent: 10, active: true, expires_at: 1.hour.ago)
+
+    assert_raises(CheckoutPricingService::InvalidCouponError) do
+      CheckoutPricingService.new(subtotal_cents: 5000, coupon_code: "OLD10").call
+    end
+  end
+
   test "raises InvalidCouponError for unknown coupon" do
     assert_raises(CheckoutPricingService::InvalidCouponError) do
       CheckoutPricingService.new(subtotal_cents: 5000, coupon_code: "NOPE").call

@@ -9,7 +9,7 @@ class Coupon < ApplicationRecord
   end
 
   def redeemable?
-    active? && within_usage_limit?
+    active? && !expired? && within_usage_limit?
   end
 
   private
