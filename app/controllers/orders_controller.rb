@@ -11,7 +11,7 @@ class OrdersController < ApplicationController
       total_cents: result.total_cents,
       coupon_code: result.coupon_code
     }, status: :ok
-  rescue CheckoutPricingService::InvalidCouponError => e
+  rescue CheckoutPricingService::InvalidCouponError, ArgumentError => e
     render json: { error: e.message }, status: :unprocessable_entity
   end
 end
