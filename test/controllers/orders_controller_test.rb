@@ -23,4 +23,12 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
     body = JSON.parse(response.body)
     assert_match(/invalid or not redeemable/i, body["error"])
   end
+
+  test "POST /orders/quote returns 422 for negative subtotal" do
+    post "/orders/quote", params: { subtotal_cents: -500 }, as: :json
+
+    assert_response :unprocessable_entity
+    body = JSON.parse(response.body)
+    assert_match(/must not be negative/i, body["error"])
+  end
 end

@@ -39,4 +39,11 @@ class CheckoutPricingServiceTest < ActiveSupport::TestCase
       CheckoutPricingService.new(subtotal_cents: 5000, coupon_code: "NOPE").call
     end
   end
+
+  test "raises InvalidSubtotalError for negative subtotal" do
+    error = assert_raises(CheckoutPricingService::InvalidSubtotalError) do
+      CheckoutPricingService.new(subtotal_cents: -500).call
+    end
+    assert_match(/must not be negative/, error.message)
+  end
 end

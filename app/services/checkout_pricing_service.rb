@@ -1,5 +1,6 @@
 class CheckoutPricingService
   class InvalidCouponError < StandardError; end
+  class InvalidSubtotalError < ArgumentError; end
 
   Result = Struct.new(:subtotal_cents, :discount_cents, :total_cents, :coupon_code, keyword_init: true)
 
@@ -9,7 +10,7 @@ class CheckoutPricingService
   end
 
   def call
-    raise ArgumentError, "subtotal_cents must be non-negative" if @subtotal_cents.negative?
+    raise InvalidSubtotalError, "subtotal_cents must not be negative" if @subtotal_cents.negative?
 
     return Result.new(
       subtotal_cents: @subtotal_cents,
